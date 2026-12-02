@@ -45,7 +45,16 @@ Kommandozeile im Browser mitbringt (Cloud Shell). Für später ist **Termius** o
 ## 2. Cloud Shell öffnen und SSH-Schlüssel erzeugen
 
 1. In der Oracle-Konsole oben rechts auf das Symbol **`>_`** (Cloud Shell) tippen.
+   In der neueren Konsole heißt es **Developer tools** (Symbol `</>`) → **Cloud Shell**.
    Unten öffnet sich ein Terminal im Browser.
+
+   **Symbol nicht zu sehen?**
+   - iPad quer halten bzw. in Safari **aA → Desktop-Website anfordern** – in der schmalen
+     Ansicht blendet Oracle Symbole der Kopfzeile aus.
+   - Oben rechts muss deine **Home-Region** gewählt sein (die bei der Anmeldung, z. B. Frankfurt).
+   - Direkt nach der Registrierung ist das Konto evtl. noch nicht fertig eingerichtet
+     (Banner „Your account is being set up“) – ein paar Minuten warten, neu laden.
+   - Notlösung ohne Cloud Shell: siehe Schritt 3, Punkt 5 („Generate a key pair for me“).
 2. Eingeben:
 
    ```bash
@@ -68,6 +77,10 @@ Kommandozeile im Browser mitbringt (Cloud Shell). Für später ist **Termius** o
 4. **Networking:** Standard lassen (neues VCN, öffentliches Subnetz,
    **öffentliche IPv4-Adresse zuweisen: ja** – brauchen wir für die Ersteinrichtung).
 5. **Add SSH keys** → **Paste public keys** → die kopierte Zeile einfügen.
+   *Ohne Cloud Shell:* **Generate a key pair for me** → **Download private key** (Datei in
+   „Dateien“ sichern). Diese Datei in **Termius** importieren (Keychain → Key → Import)
+   und damit verbinden (Host = Public IP, Benutzer `ubuntu`). Die Datei ist dein Schlüssel
+   zum Server: nicht teilen, nicht verlieren – Oracle zeigt sie nur dieses eine Mal.
 6. **Boot volume:** Größe auf **100 GB** setzen (Always Free erlaubt bis 200 GB gesamt).
 7. **Create**.
 
